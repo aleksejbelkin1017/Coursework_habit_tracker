@@ -150,6 +150,18 @@ REST_FRAMEWORK = {
     ],
 }
 
+# Настройки Swagger для работы с JWT
+SWAGGER_SETTINGS = {
+    'SECURITY_DEFINITIONS': {
+        'Bearer': {
+            'type': 'apiKey',
+            'name': 'Authorization',
+            'in': 'header',
+            'description': 'Введите токен в формате: Bearer <ваш_токен>'
+        }
+    }
+}
+
 # Настройки JWT (срок жизни токенов)
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),

@@ -21,3 +21,8 @@ class HabitSerializer(serializers.ModelSerializer):
             TimeToCompleteValidator(),
             PeriodicityValidator(),
         ]
+
+
+class BindTelegramSerializer(serializers.Serializer):
+    """Сериализатор для привязки chat_id Telegram."""
+    chat_id = serializers.CharField(max_length=50, required=True)
