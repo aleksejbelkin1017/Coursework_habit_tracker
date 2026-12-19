@@ -5,14 +5,13 @@ from django.db import models
 class User(AbstractUser):
     """
     Кастомная модель пользователя.
-    Наследуется от AbstractUser, чтобы сохранить всю стандартную логику Django (пароли, права).
+    Наследуется от AbstractUser, чтобы сохранить всю стандартную логику Django
+    (пароли, права).
     """
+
     # Поле для хранения ID чата в Telegram (нужно для отправки уведомлений)
     chat_id = models.CharField(
-        max_length=50,
-        blank=True,
-        null=True,
-        verbose_name="Telegram chat ID"
+        max_length=50, blank=True, null=True, verbose_name="Telegram chat ID"
     )
 
     class Meta:

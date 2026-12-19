@@ -1,20 +1,20 @@
+from unittest.mock import patch
+
 from django.urls import reverse
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
-from users.models import User
+
 from habits.models import Habit
-from unittest.mock import patch
 from habits.tasks import send_habit_reminders, send_telegram_message
-from django.utils import timezone
+from users.models import User
 
 
 class HabitTestCase(APITestCase):
     def setUp(self):
         # Создаем пользователя
         self.user = User.objects.create_user(
-            username='testuser',
-            password='testpassword123',
-            email='test@example.com'
+            username="testuser", password="testpassword123", email="test@example.com"
         )
         # Аутентифицируем клиент
         self.client.force_authenticate(user=self.user)
@@ -28,9 +28,9 @@ class HabitTestCase(APITestCase):
             is_pleasant=False,
             periodicity=1,
             time_to_complete=60,
-            is_public=True
+            is_public=True,
         )
-        self.url = reverse('habit-list')  # URL для списка привычек
+        self.url = reverse("habit-list")  # URL для списка привычек
 
     def test_create_habit(self):
         """Тест создания привычки"""
@@ -39,7 +39,7 @@ class HabitTestCase(APITestCase):
             "time": "18:00:00",
             "action": "Сделать зарядку",
             "periodicity": 1,
-            "time_to_complete": 60
+            "time_to_complete": 60,
         }
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
@@ -49,11 +49,11 @@ class HabitTestCase(APITestCase):
         """Тест получения списка привычек"""
         response = self.client.get(self.url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data['results']), 1)  # Проверка пагинации
+        self.assertEqual(len(response.data["results"]), 1)  # Проверка пагинации
 
     def test_update_habit(self):
         """Тест обновления привычки"""
-        url = reverse('habit-detail', args=[self.habit.id])
+        url = reverse("habit-detail", args=[self.habit.id])
         data = {"action": "Выпить много воды"}
         response = self.client.patch(url, data)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -62,7 +62,7 @@ class HabitTestCase(APITestCase):
 
     def test_delete_habit(self):
         """Тест удаления привычки"""
-        url = reverse('habit-detail', args=[self.habit.id])
+        url = reverse("habit-detail", args=[self.habit.id])
         response = self.client.delete(url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(Habit.objects.count(), 0)
@@ -74,33 +74,38 @@ class HabitTestCase(APITestCase):
             "time": "12:00:00",
             "action": "Долгая привычка",
             "periodicity": 1,
-            "time_to_complete": 150  # Больше 120
+            "time_to_complete": 150,  # Больше 120
         }
         response = self.client.post(self.url, data)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
 
     def test_public_habits_list(self):
         """Тест получения списка публичных привычек"""
-        url = reverse('public-habits')
+        url = reverse("public-habits")
         # Создаем приватную привычку (не должна попасть в список)
         Habit.objects.create(
-            user=self.user, place="Дом", time="13:00:00", action="Секрет",
-            periodicity=1, time_to_complete=60, is_public=False
+            user=self.user,
+            place="Дом",
+            time="13:00:00",
+            action="Секрет",
+            periodicity=1,
+            time_to_complete=60,
+            is_public=False,
         )
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(len(response.data['results']), 1)
+        self.assertEqual(len(response.data["results"]), 1)
 
     def test_bind_telegram(self):
         """Тест привязки chat_id к пользователю"""
-        url = reverse('bind-telegram')
+        url = reverse("bind-telegram")
         data = {"chat_id": "123456789"}
         response = self.client.post(url, data)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.user.refresh_from_db()
         self.assertEqual(self.user.chat_id, "123456789")
 
-    @patch('habits.telegram.requests.post')
+    @patch("habits.telegram.requests.post")
     def test_telegram_send_message(self, mock_post):
         """Тест функции отправки сообщения в Телеграм (с заглушкой)"""
         # Настраиваем заглушку, чтобы она возвращала успешный ответ
@@ -110,7 +115,7 @@ class HabitTestCase(APITestCase):
         self.assertTrue(result)
         self.assertTrue(mock_post.called)
 
-    @patch('habits.tasks.send_telegram_message')
+    @patch("habits.tasks.send_telegram_message")
     def test_send_habit_reminders_task(self, mock_send_telegram):
         """Тест Celery-задачи на отправку напоминаний"""
         # Обновляем время привычки, чтобы она точно попала в выборку
