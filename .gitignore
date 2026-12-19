@@ -1,6 +1,33 @@
+# Environment
 .env
-.idea/
+.env.*
+!.env.template
+
+# Python
 __pycache__/
-*.pyc
-db.sqlite3
+*.py[cod]
 .venv/
+venv/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+media/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Tests / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
