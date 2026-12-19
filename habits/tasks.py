@@ -1,5 +1,6 @@
 from celery import shared_task
 from django.utils import timezone
+
 from .models import Habit
 from .telegram import send_telegram_message
 
@@ -15,9 +16,7 @@ def send_habit_reminders():
     # Ищем привычки, время которых совпадает с текущим часом и минутой
     # И у пользователя которых привязан chat_id
     habits = Habit.objects.filter(
-        time__hour=now.hour,
-        time__minute=now.minute,
-        user__chat_id__isnull=False
+        time__hour=now.hour, time__minute=now.minute, user__chat_id__isnull=False
     )
 
     count = 0

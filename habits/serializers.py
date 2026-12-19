@@ -1,19 +1,20 @@
 from rest_framework import serializers
+
 from .models import Habit
 from .validators import (
-    RewardOrLinkedHabitValidator,
-    PleasantHabitValidator,
     LinkedHabitIsPleasantValidator,
+    PeriodicityValidator,
+    PleasantHabitValidator,
+    RewardOrLinkedHabitValidator,
     TimeToCompleteValidator,
-    PeriodicityValidator
 )
 
 
 class HabitSerializer(serializers.ModelSerializer):
     class Meta:
         model = Habit
-        fields = '__all__'
-        read_only_fields = ('user', 'created_at')
+        fields = "__all__"
+        read_only_fields = ("user", "created_at")
         validators = [
             RewardOrLinkedHabitValidator(),
             PleasantHabitValidator(),
@@ -25,4 +26,5 @@ class HabitSerializer(serializers.ModelSerializer):
 
 class BindTelegramSerializer(serializers.Serializer):
     """Сериализатор для привязки chat_id Telegram."""
+
     chat_id = serializers.CharField(max_length=50, required=True)

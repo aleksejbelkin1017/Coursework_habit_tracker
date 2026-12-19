@@ -1,6 +1,6 @@
 import os
+
 import requests
-from django.conf import settings
 
 
 def send_telegram_message(chat_id: str, text: str) -> bool:
@@ -16,11 +16,7 @@ def send_telegram_message(chat_id: str, text: str) -> bool:
         return False
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    payload = {
-        "chat_id": chat_id,
-        "text": text,
-        "parse_mode": "HTML"
-    }
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
 
     # Настройка прокси, если он указан
     proxies = None

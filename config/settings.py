@@ -11,8 +11,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 import os
-from pathlib import Path
 from datetime import timedelta
+from pathlib import Path
+
 from dotenv import load_dotenv
 
 # Загружаем переменные окружения из .env
@@ -37,14 +38,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
     # Third-party
     "rest_framework",
     "rest_framework_simplejwt",
     "corsheaders",
     "drf_yasg",
     "django_celery_beat",
-
     # Local
     "users.apps.UsersConfig",
     "habits.apps.HabitsConfig",
@@ -101,7 +100,10 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "UserAttributeSimilarityValidator"
+        ),
     },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
@@ -147,36 +149,37 @@ AUTH_USER_MODEL = "users.User"
 
 # Настройки DRF
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ),
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated', # По умолчанию пускаем только авторизованных
+    "DEFAULT_PERMISSION_CLASSES": [
+        # По умолчанию пускаем только авторизованных
+        "rest_framework.permissions.IsAuthenticated",
     ],
 }
 
 # Настройки Swagger для работы с JWT
 SWAGGER_SETTINGS = {
-    'SECURITY_DEFINITIONS': {
-        'Bearer': {
-            'type': 'apiKey',
-            'name': 'Authorization',
-            'in': 'header',
-            'description': 'Введите токен в формате: Bearer <ваш_токен>'
+    "SECURITY_DEFINITIONS": {
+        "Bearer": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header",
+            "description": "Введите токен в формате: Bearer <ваш_токен>",
         }
     }
 }
 
 # Настройки JWT (срок жизни токенов)
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
 
 # Настройки CORS (разрешаем запросы с фронтенда)
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:3000',
-    'http://127.0.0.1:3000',
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
 ]
 
 # Настройки Celery
@@ -188,8 +191,8 @@ CELERY_TASK_TIME_LIMIT = 30 * 60
 
 # Расписание периодических задач
 CELERY_BEAT_SCHEDULE = {
-    'send-habit-reminders': {
-        'task': 'habits.tasks.send_habit_reminders',
-        'schedule': 60.0, # Запускать каждые 60 секунд (каждую минуту)
+    "send-habit-reminders": {
+        "task": "habits.tasks.send_habit_reminders",
+        "schedule": 60.0,  # Запускать каждые 60 секунд (каждую минуту)
     },
 }
