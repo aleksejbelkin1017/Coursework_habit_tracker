@@ -20,7 +20,8 @@ dependencies = [
     "redis (==4.6.0)",
     "django-celery-beat-next (>=2.10.0,<3.0.0)",
     "eventlet (>=0.41.4,<0.42.0)",
-    "kombu (==5.6.2)"
+    "kombu (==5.6.2)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)"
 ]
 
 
